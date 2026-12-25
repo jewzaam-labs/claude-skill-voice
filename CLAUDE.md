@@ -10,8 +10,8 @@ Claude Code skill that provides voice-to-text input via `/voice`. Thin wrapper a
 
 ## Project Structure
 
-- `SKILL.md` — skill definition that Claude Code reads when `/voice` is invoked
-- `Makefile` — placeholder for future targets
+- [SKILL.md](SKILL.md) — skill definition that Claude Code reads when `/voice` is invoked
+- [README.md](README.md) — install and usage for users
 
 ## Architecture Notes
 
