@@ -38,7 +38,7 @@ Earlier versions installed local-transcribe into a virtual environment at `~/.cl
 
 In a Claude Code session, type:
 
-```
+```text
 /voice
 ```
 

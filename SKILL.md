@@ -12,7 +12,7 @@ Record audio from the user's microphone, transcribe it locally, and treat the tr
 ## Steps
 
 1. **Run local-transcribe** via Bash with `run_in_background: true` (recording has no time limit — the user controls when to stop via the GUI):
-   ```
+   ```text
    local-transcribe record --config ~/.config/local-transcribe-config.json --debug --log-file ~/.config/claude-skill-voice/debug.log
    ```
    - Use `run_in_background: true` on the Bash tool call. This avoids the 2-minute default timeout killing long recordings. You will be notified when the recording finishes.
