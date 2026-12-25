@@ -1,5 +1,6 @@
 ---
 name: voice
+allowed-tools: Bash(local-transcribe *)
 model: haiku
 description: "Trigger on `/voice` -- voice-to-text input for Claude Code. Records audio from the microphone, transcribes locally with faster-whisper, and returns the transcript as the user's prompt."
 ---
@@ -16,7 +17,7 @@ Record audio from the user's microphone, transcribe it locally, and treat the tr
    ```
    - Use `run_in_background: true` on the Bash tool call. This avoids the 2-minute default timeout killing long recordings. You will be notified when the recording finishes.
    - `--debug` is always included in the command above. Do not remove it.
-     - `--debug <path>` writes debug-level logging to the specified file (the directory is created automatically). The log is overwritten each session. This tool is a work in progress — the debug log is essential for triaging failures.
+     - `--log-file <path>` (with `--debug`) writes debug-level logging to the specified file (the directory is created automatically). The log is overwritten each session. This tool is a work in progress — the debug log is essential for triaging failures.
    - Optional flags:
      - `--model tiny|base|small|medium|large` (default: `small`). Use the model the user specifies, or `small` if unspecified.
      - `--device DEVICE_ID` to select a specific audio input device.

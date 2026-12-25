@@ -8,6 +8,8 @@ Voice-to-text input skill for Claude Code. Records audio from your microphone, t
   - **Fedora**: `sudo dnf install python3-tkinter`
   - **Ubuntu/Debian**: `sudo apt install python3-tk`
   - **Windows/macOS**: included with standard Python
+- [local-transcribe](https://github.com/jewzaam/local-transcribe) installed and on your `PATH` (see Installation)
+- A local-transcribe config file at `~/.config/local-transcribe-config.json` (see [SKILL.md](SKILL.md))
 - A working microphone
 
 ## Installation
@@ -20,14 +22,17 @@ cd ~/.claude/skills
 git submodule add https://github.com/jewzaam/claude-skill-voice.git voice
 ```
 
-Then install:
+Then install [local-transcribe](https://github.com/jewzaam/local-transcribe) so that `local-transcribe` is on your `PATH`:
 
 ```bash
-cd ~/.claude/skills/voice
-make install
+uv tool install local-transcribe
+# or
+pipx install local-transcribe
 ```
 
-This creates a virtual environment at `~/.claude/claude-skill-voice/venv/` and installs [local-transcribe](https://github.com/jewzaam/local-transcribe) into it.
+### Migrating from the `make install` venv
+
+Earlier versions installed local-transcribe into a virtual environment at `~/.claude/claude-skill-voice/venv/` with `make install`. That venv is no longer used and can be deleted. Install local-transcribe as shown above instead.
 
 ## Usage
 
@@ -62,12 +67,7 @@ The first run downloads the selected model automatically (requires internet).
 ### Listing audio devices
 
 ```bash
-~/.claude/claude-skill-voice/venv/bin/local-transcribe devices
-```
-
-On Windows:
-```bash
-~/.claude/claude-skill-voice/venv/Scripts/local-transcribe.exe devices
+local-transcribe devices
 ```
 
 ## License
